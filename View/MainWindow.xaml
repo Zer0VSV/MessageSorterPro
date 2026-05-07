@@ -1,0 +1,44 @@
+﻿<Window x:Class="MessageSorterPro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MessageSorterPro" xmlns:viewmodel="clr-namespace:MessageSorterPro.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:MainViewModel}"
+        mc:Ignorable="d"
+        Title="Мега-жоский сортировщик" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Сортировка: " VerticalAlignment="Center" Margin="5"/>
+            <ComboBox x:Name="cmbSort" Width="250" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSortOption}" DisplayMemberPath=""/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Фильтр по пользователю: " VerticalAlignment="Center" Margin="5"/>
+            <ComboBox x:Name="cmbUserFilter" Width="200" ItemsSource="{Binding UserOptions}" SelectedItem="{Binding SelectedUserFilters}" DisplayMemberPath=""/>
+        </StackPanel>
+
+        <ListBox Grid.Row="2" ItemsSource="{Binding FilteredMessages}" Margin="0,10">
+            <ListView>
+                <GridView>
+                    <GridViewColumn Header="Дата" Width="120" DisplayMemberBinding="{Binding Date, StringFormat=dd.mm.yyyy HH:mm}"/>
+                    <GridViewColumn Header="Отправитель" Width="120" DisplayMemberBinding="{Binding Sender}"/>
+                    <GridViewColumn Header="Длина текста" Width="100">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding TextLength}" TextAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Текст сообщения" Width="300" DisplayMemberBinding="{Binding Text}"/>
+                </GridView>
+            </ListView>
+        </ListBox>
+    </Grid>
+</Window>
